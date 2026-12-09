@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Gönül Çalab'ın Tahtı - Yasin Suresi</title>
+    <title>Gönül Çalab'ın Tahtı - Dualar ve Sureler</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <style>
         :root {
@@ -15,6 +15,7 @@
             --primary-color: #0f5132;
             --primary-light: #e8f3ee;
             --border-color: #dee2e6;
+            --arabic-bg: #f4f7f5;
             --base-font-size: 16px;
         }
 
@@ -26,6 +27,7 @@
             --primary-color: #20c997;
             --primary-light: #162b25;
             --border-color: #2f373f;
+            --arabic-bg: #222930;
         }
 
         html {
@@ -71,12 +73,23 @@
             margin-bottom: 1.25rem;
         }
 
+        .group-heading {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--muted-color);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 2rem 0 1rem;
+            padding-left: 0.65rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
         .dua-card {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 14px;
             padding: 1.5rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
         }
 
@@ -90,19 +103,62 @@
         }
 
         .dua-card h3 {
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 600;
             color: var(--muted-color);
             margin-top: 1.25rem;
             margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
         }
 
-        .yasin-page-img {
-            width: 100%;
-            height: auto;
+        .arabic-text {
+            font-size: 1.75rem;
+            direction: rtl;
+            font-family: "Amiri", "Traditional Arabic", "Scheherazade New", serif;
+            line-height: 2.8rem;
+            text-align: center;
+            padding: 1.25rem;
+            background-color: var(--arabic-bg);
             border-radius: 10px;
-            border: 1px solid var(--border-color);
-            margin-bottom: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .arabic-text .besmele {
+            display: block;
+            font-size: 1.9rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary-color);
+        }
+
+        .transliteration-text p,
+        .translation-text p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 0.75rem;
+        }
+
+        .filter-scroll {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            scrollbar-width: none;
+        }
+
+        .filter-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-btn {
+            white-space: nowrap;
+            border-radius: 20px;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #fff;
         }
 
         [data-theme="dark"] .form-control {
@@ -125,24 +181,6 @@
             color: #20c997;
         }
 
-        [data-theme="dark"] .table {
-            --bs-table-bg: var(--card-bg);
-            --bs-table-color: var(--text-color);
-            --bs-table-striped-bg: #22282e;
-            --bs-table-striped-color: var(--text-color);
-            border-color: var(--border-color);
-        }
-
-        [data-theme="dark"] .nav-pills .nav-link {
-            background-color: #22282e;
-            color: #e9ecef !important;
-        }
-
-        [data-theme="dark"] .nav-pills .nav-link.active {
-            background-color: var(--primary-color);
-            color: #121518 !important;
-        }
-
         #scrollTopBtn {
             position: fixed;
             bottom: 20px;
@@ -159,12 +197,17 @@
             .dua-card {
                 padding: 1.1rem;
             }
+            .arabic-text {
+                font-size: 1.5rem;
+                line-height: 2.5rem;
+                padding: 1rem 0.75rem;
+            }
         }
     </style>
 </head>
 
 <body>
-    <!-- Gruplanmış ve Sıralı Navigasyon -->
+    <!-- Sayfa Sırasıyla Birebir Eşleşen Gruplanmış Menü -->
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
             <a class="navbar-brand" href="index.html">Gönül Çalab'ın Tahtı</a>
@@ -175,23 +218,23 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto gap-lg-1">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="index.html">Yasin Suresi</a>
+                        <a class="nav-link" href="index.html">Yasin Suresi</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="dua.html#yasin-dua">Yasin Duası</a>
+                        <a class="nav-link menu-anchor" href="#yasin-dua">Yasin Duası</a>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Sureler
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="dua.html#fatiha">1. Fatiha Suresi</a></li>
-                            <li><a class="dropdown-item" href="dua.html#ayetel-kursi">2. Ayetel Kürsi</a></li>
-                            <li><a class="dropdown-item" href="dua.html#amenerrasulu">3. Amenerrasulü</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#fatiha">1. Fatiha Suresi</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#ayetel-kursi">2. Ayetel Kürsi</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#amenerrasulu">3. Amenerrasulü</a></li>
                             <li><hr class="dropdown-divider" /></li>
-                            <li><a class="dropdown-item" href="dua.html#ihlas">4. İhlas Suresi</a></li>
-                            <li><a class="dropdown-item" href="dua.html#felak">5. Felak Suresi</a></li>
-                            <li><a class="dropdown-item" href="dua.html#nas">6. Nas Suresi</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#ihlas">4. İhlas Suresi</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#felak">5. Felak Suresi</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#nas">6. Nas Suresi</a></li>
                         </ul>
                     </li>
                     <li class="nav-item dropdown">
@@ -199,11 +242,11 @@
                             Namaz Duaları
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="dua.html#subhaneke">1. Sübhaneke</a></li>
-                            <li><a class="dropdown-item" href="dua.html#tahiyyat">2. Ettehiyyatü</a></li>
-                            <li><a class="dropdown-item" href="dua.html#salavat">3. Salli & Barik</a></li>
-                            <li><a class="dropdown-item" href="dua.html#rabbena">4. Rabbena Duaları</a></li>
-                            <li><a class="dropdown-item" href="dua.html#kunut">5. Kunut Duaları</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#subhaneke">1. Sübhaneke</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#tahiyyat">2. Ettehiyyatü</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#salavat">3. Salli & Barik</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#rabbena">4. Rabbena Duaları</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#kunut">5. Kunut Duaları</a></li>
                         </ul>
                     </li>
                     <li class="nav-item dropdown">
@@ -211,14 +254,14 @@
                             Günlük Dualar
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="dua.html#seyyidul-istigfar">1. Seyyidül İstiğfar</a></li>
-                            <li><a class="dropdown-item" href="dua.html#sifa-duasi">2. Şifa Duası</a></li>
-                            <li><a class="dropdown-item" href="dua.html#sikinti-huzur">3. Sıkıntı & Huzur Duası</a></li>
-                            <li><a class="dropdown-item" href="dua.html#rizik-bereket">4. Rızık & Bereket Duası</a></li>
-                            <li><a class="dropdown-item" href="dua.html#rabbi-yessir">5. Rabbi Yessir</a></li>
-                            <li><a class="dropdown-item" href="dua.html#nazar-duasi">6. Nazar Duası</a></li>
-                            <li><a class="dropdown-item" href="dua.html#yemek-duasi">7. Yemek Duası</a></li>
-                            <li><a class="dropdown-item" href="dua.html#yolculuk-duasi">8. Yolculuk Duası</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#seyyidul-istigfar">1. Seyyidül İstiğfar</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#sifa-duasi">2. Şifa Duası</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#sikinti-huzur">3. Sıkıntı & Huzur Duası</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#rizik-bereket">4. Rızık & Bereket Duası</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#rabbi-yessir">5. Rabbi Yessir</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#nazar-duasi">6. Nazar Duası</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#yemek-duasi">7. Yemek Duası</a></li>
+                            <li><a class="dropdown-item menu-anchor" href="#yolculuk-duasi">8. Yolculuk Duası</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -227,13 +270,12 @@
     </nav>
 
     <main class="container my-4">
-        <!-- Okuma Araç Çubuğu & İsim Formu -->
+        <!-- Arama & Okuma Araç Çubuğu -->
         <div class="reading-toolbar d-flex flex-wrap align-items-center justify-content-between gap-2">
-            <form id="greetingForm" class="d-flex flex-grow-1 gap-2" style="max-width: 420px;">
-                <input type="text" class="form-control form-control-sm" id="nameInput"
-                    placeholder="İsminizi yazın..." aria-label="İsminiz" />
-                <button type="submit" class="btn btn-success btn-sm px-3">Kaydet</button>
-            </form>
+            <div class="flex-grow-1" style="max-width: 420px;">
+                <input type="search" id="duaSearch" class="form-control form-control-sm"
+                    placeholder="Sure veya dua ara (örn: Şifa, Yasin, İstiğfar)..." aria-label="Dua ara" />
+            </div>
             <div class="d-flex gap-2">
                 <button type="button" id="fontDec" class="btn btn-outline-secondary btn-sm" title="Yazıyı Küçült">A-</button>
                 <button type="button" id="fontInc" class="btn btn-outline-secondary btn-sm" title="Yazıyı Büyüt">A+</button>
@@ -243,175 +285,316 @@
 
         <div id="greetingText" role="status"></div>
 
-        <!-- Mobil Dostu Sekmeler -->
-        <ul class="nav nav-pills nav-fill mb-3 gap-2" id="yasinTabs" role="tablist">
-            <li class="nav-item" role="presentation">
-                <button class="nav-link active" id="arabic-tab" data-bs-toggle="pill" data-bs-target="#arabic-pane"
-                    type="button" role="tab">Arapça Sayfalar</button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="turkish-tab" data-bs-toggle="pill" data-bs-target="#turkish-pane"
-                    type="button" role="tab">Türkçe Okunuş</button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="audio-tab" data-bs-toggle="pill" data-bs-target="#audio-pane"
-                    type="button" role="tab">Sesli Dinle</button>
-            </li>
-        </ul>
-
-        <div class="tab-content" id="yasinTabsContent">
-            <!-- 1. Sekme: Arapça Sayfalar -->
-            <div class="tab-pane fade show active" id="arabic-pane" role="tabpanel">
-                <div class="dua-card">
-                    <h2>Yasin Suresi (Arapça)</h2>
-                    <p class="text-muted">Rahat okunabilmesi için bilgisayar hattı seçilmiştir. Okumanızı tamamladıktan sonra sayfa sonundaki bağlantıdan Yasin Duası'na geçebilirsiniz.</p>
-
-                    <h3>1. Sayfa</h3>
-                    <img loading="lazy" class="yasin-page-img" alt="Yasin Suresi Arapça 1. Sayfa"
-                        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhI0l6hkNSNan_wHDOIbS2tf5zoeE3wv0ILWw5SYa4UqiebZnN8FpYEmj8fztQN6903bCrM7DQTpKzXbkd-N9hYHSQEoglqZ8GEg5v2kvE0F3J3PbN4Bw0qb0T0_IwsfD7nd3b2YgB1vewzdzICzpGMUGZo92QzXpmGs2jgZDjDpHqYBlmtuZDrTvsopQ/s1600/yasin-suresi-arapca-1-sayfa-yeni.jpg" />
-
-                    <h3>2. Sayfa</h3>
-                    <img loading="lazy" class="yasin-page-img" alt="Yasin Suresi Arapça 2. Sayfa"
-                        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgE_UdnypQG44bgeXNDgYmvapUCNPvYZAnU1o047CYbP-e7Ub63M-SqNgygkJL_O0zRkv_kF80DY7piUPquHB1aB5s0E-mBwlVUiuslpXxFOl_ig37-Nt1iepzqI9M5EUNbYwlidwJT31ZL1gTFOOojviJp7vqJiTUrNAHTNEEE7P5kMJRX092JvCaHdQ/s1600/yasin-suresi-arapca-2-sayfa-yeni.jpg" />
-
-                    <h3>3. Sayfa</h3>
-                    <img loading="lazy" class="yasin-page-img" alt="Yasin Suresi Arapça 3. Sayfa"
-                        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgY9O3fyiuqpyr4y_5z9rKb3H6XMVRl11ExbXXhVIl8PlQnzNRmXNZmU4-cC_Aw1bc_I_0P7Wdkqijqvc7McxsubPdEsVfa5kipJBbm8-IFZ4pwM_oUqY-n5ztcWfpKuvv_grcAh3Vjy8XF6YjlJNjfJNimE1GVWD5YpT5NlRB1CoGljIJ5DkJQx3hyDA/s1600/yasin-suresi-arapca-3-sayfa-yeni.jpg" />
-
-                    <h3>4. Sayfa</h3>
-                    <img loading="lazy" class="yasin-page-img" alt="Yasin Suresi Arapça 4. Sayfa"
-                        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEim5h0GMINaVrK0sfE-RrCWsjOK60hTuRdxT53p2uz4ltsoBTnpxQw1kjOEwo3_-UMJK-5t-IcXFtqyK9SeIg5oz3hkdeoRSBJHGNeymkM8XD3FzRu1yIUBm-XPu9fJ6gqYQ8jVJScFh-1l8rGvscM4au7OeywnBkf6wnrP-0yFpxcT2hOcrhc47Hpfiw/s1600/yasin-suresi-arapca-4-sayfa-yeni.jpg" />
-
-                    <h3>5. Sayfa</h3>
-                    <img loading="lazy" class="yasin-page-img" alt="Yasin Suresi Arapça 5. Sayfa"
-                        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj3dG_9DUYr9NxWK8EaTAQsIptJMcjhxra7nA_oL9JA6ff5eVHN8k8f6RGSSM0VjXO8xW10zQnyNbE4z_BJVKthoNW4CT5LvUDNXduS3VE73mFVVXxh7l_3TiV1mPh8Zw847X0aIquC5bzIcOdtdTFR4HXQHdZ3zhwwuzNyZNzjAkwAlcP9BD0pzzi0pA/s1600/yasin-suresi-arapca-5-sayfa-yeni.jpg" />
-
-                    <h3>6. Sayfa</h3>
-                    <img loading="lazy" class="yasin-page-img" alt="Yasin Suresi Arapça 6. Sayfa"
-                        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjY-iyIRcUnvCiBfmMJDv0q86GP6V2HO3AJ_MZXAhxwHcCH-FvyqerVZpOaz4ivM7TGQEFmFe7YW94wvrmCVMzI9Yps3DPtfiAzcPjlEFnc63EjfPH1MriTTo5YHvk7MwQApGzmguFwfszhaoy8uMfZjXhArDfjdPwlPnrh4sqwISGT-_g0PBYjYoYvIg/s1600/yasin-suresi-arapca-6-sayfa-yeni.jpg" />
-
-                    <div class="d-grid mt-3">
-                        <a href="dua.html#yasin-dua" class="btn btn-success btn-lg">
-                            Yasin Suresi Bağışlama Duasına Git
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2. Sekme: Türkçe Okunuş (83 Ayet Tam) -->
-            <div class="tab-pane fade" id="turkish-pane" role="tabpanel">
-                <div class="dua-card">
-                    <h2>Yasin Suresi (Türkçe Okunuş)</h2>
-                    <div class="table-responsive">
-                        <table class="table table-striped align-middle">
-                            <tbody>
-                                <tr><td class="fw-bold text-end" style="width:45px;">1.</td><td>Yasın</td></tr>
-                                <tr><td class="fw-bold text-end">2.</td><td>Vel kur'anil hakiym</td></tr>
-                                <tr><td class="fw-bold text-end">3.</td><td>İnneke le minel murseliyn</td></tr>
-                                <tr><td class="fw-bold text-end">4.</td><td>Ala sıratım müstekıym</td></tr>
-                                <tr><td class="fw-bold text-end">5.</td><td>Tenziylel aziyzir rahıym</td></tr>
-                                <tr><td class="fw-bold text-end">6.</td><td>Li tünzira kavmem ma ünzira abaühüm fehüm ğafilun</td></tr>
-                                <tr><td class="fw-bold text-end">7.</td><td>Le kad hakkal kavlü ala ekserihim fehüm la yü'minun</td></tr>
-                                <tr><td class="fw-bold text-end">8.</td><td>İnna cealna fı a'nakıhim ağlalen fe hiye ilel ezkani fehüm mukmehun</td></tr>
-                                <tr><td class="fw-bold text-end">9.</td><td>Ve cealna mim beyni eydihim seddev ve min halfihim sedden fe ağşeynahüm fehüm la yübsırun</td></tr>
-                                <tr><td class="fw-bold text-end">10.</td><td>Ve sevaün aleyhim e enzertehüm em lem tünzirhüm la yü'minun</td></tr>
-                                <tr><td class="fw-bold text-end">11.</td><td>İnnema tünziru menittebeaz zikra ve haşiyer rahmane bil ğayb fe beşşirhü bi mağfirativ ve ecrin kerım</td></tr>
-                                <tr><td class="fw-bold text-end">12.</td><td>İnna nahnü nuhyil mevta ve nektübü ma kaddemu ve asarahüm ve külle şey'in ahsaynahü fı imamim mübiyn</td></tr>
-                                <tr><td class="fw-bold text-end">13.</td><td>Vadrib lehüm meselen ashabel karyeh iz caehel murselun</td></tr>
-                                <tr><td class="fw-bold text-end">14.</td><td>İz erselna ileyhimüsneyni fe kezzebuhüma fe azzezna bi salisin fe kalu inna ileyküm murselun</td></tr>
-                                <tr><td class="fw-bold text-end">15.</td><td>Kalu ma entüm illa beşerum mislüna ve ma enzeler rahmanü min şey'in in entüm illa tekzibun</td></tr>
-                                <tr><td class="fw-bold text-end">16.</td><td>Kalu rabbüna ya'lemü inna ileyküm le murselun</td></tr>
-                                <tr><td class="fw-bold text-end">17.</td><td>Ve ma aleyna illel belağul mübın</td></tr>
-                                <tr><td class="fw-bold text-end">18.</td><td>Kalu inna tetayyarna biküm leil lem tentehu le nercümenneküm ve le yemessenneküm minna azabün eliym</td></tr>
-                                <tr><td class="fw-bold text-end">19.</td><td>Kalu tairuküm meaküm ein zükkirtüm bel entüm kavmüm müsrifun</td></tr>
-                                <tr><td class="fw-bold text-end">20.</td><td>Ve cae min aksal medıneti racülüy yes'a kale ya kavmittebiul murseliyn</td></tr>
-                                <tr><td class="fw-bold text-end">21.</td><td>İttebiu mel la yes'elüküm ecrav vehüm mühtedun</td></tr>
-                                <tr><td class="fw-bold text-end">22.</td><td>Ve ma liye la a'büdüllezı fetaranı ve ileyhi türceun</td></tr>
-                                <tr><td class="fw-bold text-end">23.</td><td>E ettehızü min dunihı aliheten iy yüridnir rahmanü bi durril la tuğni annı şefaatühüm şey'ev ve la yünkızun</td></tr>
-                                <tr><td class="fw-bold text-end">24.</td><td>İnnı izel le fı dalalim mübın</td></tr>
-                                <tr><td class="fw-bold text-end">25.</td><td>İnnı amentü bi rabbiküm fesmeun</td></tr>
-                                <tr><td class="fw-bold text-end">26.</td><td>Kıyledhulil cenneh kale ya leyte kavmı ya'lemun</td></tr>
-                                <tr><td class="fw-bold text-end">27.</td><td>Bima ğafera lı rabbı ve cealenı minel mükramiyn</td></tr>
-                                <tr><td class="fw-bold text-end">28.</td><td>Ve ma enzelna ala kavmihı mim ba'dihı min cündim mines semai ve ma künna münziliyn</td></tr>
-                                <tr><td class="fw-bold text-end">29.</td><td>İn kanet illa sayhatev vahıdeten fe iza hüm hamidun</td></tr>
-                                <tr><td class="fw-bold text-end">30.</td><td>Ya hasraten alel ıbad ma yetiyhim mir rasulin illa kanu bihı yestehziun</td></tr>
-                                <tr><td class="fw-bold text-end">31.</td><td>Elem yerav kem ehlekna kablehüm minel kuruni ennehüm ileyhim la yarciun</td></tr>
-                                <tr><td class="fw-bold text-end">32.</td><td>Ve in küllül lemma cemiy'ul ledeyna muhdarun</td></tr>
-                                <tr><td class="fw-bold text-end">33.</td><td>Ve ayetül lehümül erdul meyteh ahyeynaha ve ahracna minha habben feminhü ye'külun</td></tr>
-                                <tr><td class="fw-bold text-end">34.</td><td>Ve cealna fiyha cennatim min nahıyliv ve a'nabiv ve feccerna fiyha minel uyun</td></tr>
-                                <tr><td class="fw-bold text-end">35.</td><td>Li ye'külu min semerihı ve ma amilethü eydiyhim efela yeşkürun</td></tr>
-                                <tr><td class="fw-bold text-end">36.</td><td>Sübhanellezı halekal ezvace külleha mimma tümbitül erdu ve min enfüsihim ve mimma la ya'lemun</td></tr>
-                                <tr><td class="fw-bold text-end">37.</td><td>Ve ayetül lehümül leyl neslehu minhün nehara fe iza hüm muslimun</td></tr>
-                                <tr><td class="fw-bold text-end">38.</td><td>Veş şemsü tecrı li müstekarril leha zalike takdiyrul aziyzil aliym</td></tr>
-                                <tr><td class="fw-bold text-end">39.</td><td>Vel kamera kaddernahü menazile hatta ade kel urcunil kadiym</td></tr>
-                                <tr><td class="fw-bold text-end">40.</td><td>Leşşemsü yembeğıy leha en tüdrikel kamera velel leylü sabikun nehar ve küllün fı felekiy yesbehun</td></tr>
-                                <tr><td class="fw-bold text-end">41.</td><td>Ve ayetül lehüm enna hamelna zürriyyetehüm fil fülkil meşhun</td></tr>
-                                <tr><td class="fw-bold text-end">42.</td><td>Ve halakna lehüm mim mislihı ma yarkebun</td></tr>
-                                <tr><td class="fw-bold text-end">43.</td><td>Ve in neşe' nuğrıkküm fela sariyha lehüm velahüm yünkazun</td></tr>
-                                <tr><td class="fw-bold text-end">44.</td><td>İlla rahmetem minna ve metaan ila hıyn</td></tr>
-                                <tr><td class="fw-bold text-end">45.</td><td>Ve iza kıyle lehümütteku ma beyne eydıküm ve ma halfeküm lealleküm türhamun</td></tr>
-                                <tr><td class="fw-bold text-end">46.</td><td>Ve ma te'tiyhim min ayetim min ayati rabbihim illa kanu anha mu'ridıyn</td></tr>
-                                <tr><td class="fw-bold text-end">47.</td><td>Ve iza kıyle lehüm enfiku mimma razekakümüllahü kalelleziyne keferu lilleziyne amenu e nut'ımü mel lev yeşaüllahü at'amehu in entüm illa fı dalalim mübın</td></tr>
-                                <tr><td class="fw-bold text-end">48.</td><td>Ve yekulune meta hazel va'dü in küntüm sadikıyn</td></tr>
-                                <tr><td class="fw-bold text-end">49.</td><td>Ma yenzurune illa sayhatev vahıdeten te'huzühüm vehüm yehıssımun</td></tr>
-                                <tr><td class="fw-bold text-end">50.</td><td>Fela yestetıy'une tevsıyetev ve la ila ehlihim yarciun</td></tr>
-                                <tr><td class="fw-bold text-end">51.</td><td>Ve nüfiha fis suri fe iza hüm minel ecdasi ila rabbihim yensilun</td></tr>
-                                <tr><td class="fw-bold text-end">52.</td><td>Kalu ya veylena mem beasena mim merkadina haza ma veader rahmanü ve sadekal murselun</td></tr>
-                                <tr><td class="fw-bold text-end">53.</td><td>İn kanet illa sayhatev vahıdeten feiza hüm cemiy'ul ledeyna muhdarun</td></tr>
-                                <tr><td class="fw-bold text-end">54.</td><td>Fel yevme la tuzlemü nefsün şey'ev vela tüczevne illa ma küntüm ta'melun</td></tr>
-                                <tr><td class="fw-bold text-end">55.</td><td>İnne ashabel cennetil yevme fı şüğulin fakihun</td></tr>
-                                <tr><td class="fw-bold text-end">56.</td><td>Hüm ve ezvacühüm fı zılalın alel eraiki müttekiun</td></tr>
-                                <tr><td class="fw-bold text-end">57.</td><td>Lehüm fiyha fakihetüv ve lehüm ma yeddeun</td></tr>
-                                <tr><td class="fw-bold text-end">58.</td><td>Selamün kavlem mir rabbir rahıym</td></tr>
-                                <tr><td class="fw-bold text-end">59.</td><td>Vemtazül yevme eyyühel mücrimun</td></tr>
-                                <tr><td class="fw-bold text-end">60.</td><td>Elem a'hed ileyküm ya benı ademe el la ta'büdüş şeytan innehu leküm adüvvüm mübiyn</td></tr>
-                                <tr><td class="fw-bold text-end">61.</td><td>Ve enı'büduni haza sıratum müstekıym</td></tr>
-                                <tr><td class="fw-bold text-end">62.</td><td>Ve lekad edalle minküm cibillen kesiyra efelem tekunu ta'kılun</td></tr>
-                                <tr><td class="fw-bold text-end">63.</td><td>Hazihı cehennemülletı küntüm tuadun</td></tr>
-                                <tr><td class="fw-bold text-end">64.</td><td>Islevhel yevme bima küntüm tekfürun</td></tr>
-                                <tr><td class="fw-bold text-end">65.</td><td>El yevme nahtimü ala efvahihim ve tükellimüna eydıhim ve teşhedü ercülühüm bima kanu yeksibun</td></tr>
-                                <tr><td class="fw-bold text-end">66.</td><td>Velev neşaü letamesna ala a'yünihim festebekus sırata fe enna yübsırun</td></tr>
-                                <tr><td class="fw-bold text-end">67.</td><td>Velev neşaü le mesahnahüm ala mekanetihim femestetau mudiyyev ve la yarciun</td></tr>
-                                <tr><td class="fw-bold text-end">68.</td><td>Ve men nüammirhü nünekkishü fil halk efela ya'kılun</td></tr>
-                                <tr><td class="fw-bold text-end">69.</td><td>Ve ma alemnahüş şı'ra ve ma yembeğıy leh in hüve illa zikruv ve kur'anüm mübiyn</td></tr>
-                                <tr><td class="fw-bold text-end">70.</td><td>Li yünzira men kane hayyave ve yehıkkal kavlü alel kafirın</td></tr>
-                                <tr><td class="fw-bold text-end">71.</td><td>E ve lem yerav enna halakna lehüm mimma amilet eydına en'amen fehüm leha malikun</td></tr>
-                                <tr><td class="fw-bold text-end">72.</td><td>Ve zellelnaha lehüm fe minha rakubühüm ve minha ye'külun</td></tr>
-                                <tr><td class="fw-bold text-end">73.</td><td>Ve lehüm fiyha menafiu ve meşarib efela yeşkürun</td></tr>
-                                <tr><td class="fw-bold text-end">74.</td><td>Vettehazu min dunillahi alihetel leallehüm yünsarun</td></tr>
-                                <tr><td class="fw-bold text-end">75.</td><td>La yestetıy'une nasrahüm vehüm lehüm cündüm muhdarun</td></tr>
-                                <tr><td class="fw-bold text-end">76.</td><td>Fela yahzünke kavlühüm inna na'lemü ma yüsirrune ve ma yu'linun</td></tr>
-                                <tr><td class="fw-bold text-end">77.</td><td>Evelem yeral insanü enna halaknahü min nutfetin fe iza hüve hasıymün mübın</td></tr>
-                                <tr><td class="fw-bold text-end">78.</td><td>Ve darabe lena meselev ve nesiye halkah kale mey yuhyil ızame ve hiye ramım</td></tr>
-                                <tr><td class="fw-bold text-end">79.</td><td>Kul yuhyıhellezı enşeeha evvele merrah ve hüve bi külli halkın alım</td></tr>
-                                <tr><td class="fw-bold text-end">80.</td><td>Ellezı ceale leküm mineş şeceril ahdari naran fe iza entüm minhü tukıdun</td></tr>
-                                <tr><td class="fw-bold text-end">81.</td><td>Eveleysellezı halekas semavati vel erda bi kadirin ala ey yahlüka mislehüm bela ve hüvel hallakul alım</td></tr>
-                                <tr><td class="fw-bold text-end">82.</td><td>İnnema emruhu iza erade şey'en ey yekule lehu kün fe yekun</td></tr>
-                                <tr><td class="fw-bold text-end">83.</td><td>Fe sübhanellezı bi yedihı melekutü külli şey'iv ve ileyhi türceun</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="d-grid mt-3">
-                        <a href="dua.html#yasin-dua" class="btn btn-success btn-lg">
-                            Okumayı Tamamladım — Yasin Duasına Git
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3. Sekme: Sesli Tilavet (Açık Erişimli & Yedekli Kaynak) -->
-            <div class="tab-pane fade" id="audio-pane" role="tabpanel">
-                <div class="dua-card text-center">
-                    <h2>Yasin Suresi Sesli Tilavet</h2>
-                    <p class="text-muted mb-3">Saad Al-Ghamdi tilaveti (Açık erişimli MP3Quran arşivi). Birinci kaynak yüklenmezse otomatik olarak yedek kaynak devreye girer.</p>
-                    <audio controls preload="none" class="w-100 mt-2">
-                        <source src="https://server7.mp3quran.net/s_gmd/036.mp3" type="audio/mpeg" />
-                        <source src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/36.mp3" type="audio/mpeg" />
-                        Tarayıcınız ses oynatmayı desteklemiyor.
-                    </audio>
-                </div>
-            </div>
+        <!-- Kategori Filtreleri -->
+        <div class="filter-scroll mb-3">
+            <button type="button" class="btn btn-outline-success btn-sm filter-btn active" data-filter="all">Tümü</button>
+            <button type="button" class="btn btn-outline-success btn-sm filter-btn" data-filter="yasin">Yasin Duası</button>
+            <button type="button" class="btn btn-outline-success btn-sm filter-btn" data-filter="sureler">Sureler</button>
+            <button type="button" class="btn btn-outline-success btn-sm filter-btn" data-filter="namaz">Namaz Duaları</button>
+            <button type="button" class="btn btn-outline-success btn-sm filter-btn" data-filter="gunluk">Günlük Dualar</button>
         </div>
+
+        <div id="noResultsMsg" class="alert alert-info text-center" style="display: none;">
+            Aramanızla eşleşen bir dua veya sure bulunamadı.
+        </div>
+
+        <!-- ==================== 1. GRUP: YASİN DUASI ==================== -->
+        <div class="group-heading" data-group="yasin">Yasin Suresi Sonrası Dualar</div>
+
+        <section id="yasin-dua" class="dua-card" data-category="yasin">
+            <h2>Yasin Suresi Sonrası Bağışlama Duası (Arapça & Türkçe)</h2>
+
+            <h3>Kısa Yasin Duası (Arapça Okunuşu)</h3>
+            <div class="transliteration-text">
+                <p>Bismillâhirrahmânirrahîm. Allâhümme Rabbenâ yâ Rabbenâ tekabbel minnâ duâenâ vakdı hâcetenâ bi hürmeti sûreti Yâsîn. Ve ecirnâ minen-nâri ve min azâbil kabri ve min şerris-suâli bi fadli sûreti Yâsîn yâ Rabbel âlemîn. Ve selâmün alel mürselîn velhamdülillâhi Rabbil âlemîn.</p>
+            </div>
+
+            <h3>Kısa Yasin Duası (Türkçe Anlamı)</h3>
+            <div class="translation-text">
+                <p>Rahmân ve Rahîm olan Allah'ın adıyla. Ey Rabbimiz Allah'ım! Yasin Suresi hürmetine dualarımızı kabul buyur, ihtiyaçlarımızı gider. Ey âlemlerin Rabbi! Yasin Suresi'nin faziletiyle bizleri cehennem ateşinden, kabir azabından ve sorgu sualin şiddetinden muhafaza eyle. Bütün peygamberlere selam olsun; hamd âlemlerin Rabbi Allah'a mahsustur.</p>
+            </div>
+
+            <hr class="my-4" />
+
+            <h3>Uzun Yasin Bağışlama Duası (Türkçe)</h3>
+            <div class="transliteration-text">
+                <p>Eûzü billâhi mineş-şeytânirracîm. Bismillâhirrahmânirrahîm. Elhamdülillâhi Rabbil âlemîn. Vessalâtü vesselâmü alâ Resûlinâ Muhammedin ve alâ âlihî ve sahbihî ecmaîn.</p>
+            </div>
+            <div class="translation-text">
+                <p>Ey âlemlerin Rabbi, rahmeti ve merhameti sonsuz olan Yüce Allah'ım! Okumuş olduğumuz Yâsîn-i Şerîf'i ve diğer sure-i celîleleri dergâh-ı izzetinde kabul eyle. Okuyuşumuzdaki eksiklikleri, hata ve kusurları sonsuz rahmetinle bağışla.</p>
+                <p>Okunan bu Kur'an-ı Kerim'den hâsıl olan sevabı; öncelikle kâinatın efendisi sevgili Peygamberimiz Hz. Muhammed Mustafa'nın (s.a.v.) mübarek ruhuna, bütün peygamberlerin, sahabe-i kirâmın, şehitlerimizin ve salih kullarının ruhlarına hediye eyledik, sen vasıl eyle Ya Rabbi.</p>
+                <p>Özellikle bu duaya niyet eden kardeşlerimizin, annelerimizin, babalarımızın, yakınlarımızın ve ahirete irtihal etmiş tüm mümin ve müminelerin ruhlarına bağışladık; haberdar eyle Ya Rabbi. Taksiratlarını affeyle, kabirlerini Kur'an'ın nuruyla aydınlat, makamlarını cennet eyle.</p>
+                <p>Ya Rabbi! Bizleri de Kur'an-ı Kerim'in nurundan ayırma; onu hayatımıza rehber, gönlümüze şifa, kabrimize yoldaş ve ahirette şefaatçi eyle. Hastalarımıza şifa, dertlilerimize deva, borçlularımıza eda, hanelerimize huzur ve bereket nasip eyle. Bizlere dünyada da ahirette de iyilik ve güzellik ver; bizleri ateş azabından muhafaza eyle. Dualarımızı kabul buyur Ya Erhamerrâhimîn.</p>
+            </div>
+            <div class="transliteration-text">
+                <p><strong>Sübhâne Rabbike Rabbil izzeti ammâ yasifûn. Ve selâmün alel mürselîn. Velhamdülillâhi Rabbil âlemîn. El-Fâtiha.</strong></p>
+            </div>
+        </section>
+
+        <!-- ==================== 2. GRUP: SURELER ==================== -->
+        <div class="group-heading" data-group="sureler">Sureler</div>
+
+        <section id="fatiha" class="dua-card" data-category="sureler">
+            <h2>1. Fatiha Suresi</h2>
+            <h3>Arapça</h3>
+            <div class="arabic-text">
+                <span class="besmele">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ</span>
+                اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَم۪ينَۙ ﴿٢﴾ اَلرَّحْمٰنِ الرَّح۪يمِۙ ﴿٣﴾ مَالِكِ يَوْمِ الدّ۪ينِۜ ﴿٤﴾ اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَع۪ينُۜ ﴿٥﴾ اِهْدِنَا الصِّرَاطَ الْمُسْتَق۪يمَۙ ﴿٦﴾ صِرَاطَ الَّذ۪ينَ اَنْعَمْتَ عَلَيْهِمْۙ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّٓالّ۪ينَ ﴿٧﴾
+            </div>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Elhamdülillâhi Rabbil âlemîn. Errahmânirrahîm. Mâliki yevmiddîn. İyyâke na'büdü ve iyyâke nesteîn. İhdinas-sırâtal müstakîm. Sırâtallezîne en'amte aleyhim, ğayril mağdûbi aleyhim veleddâllîn.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>Hamd, âlemlerin Rabbi, Rahmân ve Rahîm olan, hesap gününün sahibi Allah'a mahsustur. Yalnız sana kulluk eder ve yalnız senden yardım dileriz. Bizi doğru yola; kendilerine nimet verdiklerinin yoluna ilet. Gazaba uğrayanların ve sapkınların yoluna değil.</p>
+            </div>
+        </section>
+
+        <section id="ayetel-kursi" class="dua-card" data-category="sureler">
+            <h2>2. Ayetel Kürsi (Bakara, 255)</h2>
+            <h3>Arapça</h3>
+            <div class="arabic-text">
+                <span class="besmele">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ</span>
+                اَللّٰهُ لَٓا اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّومُۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌؕ لَهُ مَا فِي السَّمٰوَاتِ وَمَا فِي الْاَرْضِؕ مَنْ ذَا الَّذٖي يَشْفَعُ عِنْدَهُٓ اِلَّا بِاِذْنِهٖؕ يَعْلَمُ مَا بَيْنَ اَيْدٖيهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُحٖيطُونَ بِشَيْءٍ مِنْ عِلْمِهٖٓ اِلَّا بِمَا شَٓاءَۚ وَسِعَ كُرْسِيُّهُ السَّمٰوَاتِ وَالْاَرْضَۚ وَلَا يَؤُ۫دُهُ حِفْظُهُمَاۚ وَهُوَ الْعَلِيُّ الْعَظٖيمُ
+            </div>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Allâhü lâ ilâhe illâ hüvel hayyül kayyûm. Lâ te'huzühû sinetün ve lâ nevm. Lehû mâ fis-semâvâti ve mâ fil ard. Men zellezî yeşfeu indehû illâ bi iznih. Ya'lemü mâ beyne eydîhim ve mâ halfehüm ve lâ yühîtûne bi şey'in min ilmihî illâ bimâ şâe. Vesia kürsiyyühüs-semâvâti vel ard. Ve lâ yeûdühû hıfzuhümâ ve hüvel aliyyül azîm.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>Allah'tan başka hiçbir ilah yoktur. O daima diridir ve bütün varlıkları yönetendir. O'nu ne uyuklama ne de uyku tutar. Göklerde ve yerde ne varsa O'nundur. İzni olmadan katında kim şefaat edebilir? Kulların önlerindekini ve arkalarındakini bilir. O'nun dilediği kadarının dışında ilminden hiçbir şeyi kavrayamazlar. Kürsüsü gökleri ve yeri kuşatmıştır; bunları korumak O'na ağır gelmez. O, yücedir, büyüktür.</p>
+            </div>
+        </section>
+
+        <section id="amenerrasulu" class="dua-card" data-category="sureler">
+            <h2>3. Amenerrasulü (Bakara, 285-286)</h2>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Âmener-resûlü bimâ ünzile ileyhi min rabbihî vel mü'minûn. Küllün âmene billâhi ve melâiketihî ve kütübihî ve rusülih. Lâ nüferriku beyne ehadin min rusülih. Ve kâlû semi'nâ ve eta'nâ ğufrâneke rabbenâ ve ileykel masîr.</p>
+                <p>Lâ yükellifullâhü nefsen illâ vüs'ahâ. Lehâ mâ kesebet ve aleyhâ mektesebet. Rabbenâ lâ tüâhıznâ in nesînâ ev ahta'nâ. Rabbenâ ve lâ tahmil aleynâ ısran kemâ hameltehû alellezîne min kablinâ. Rabbenâ ve lâ tühammilnâ mâ lâ tâkate lenâ bih. Va'fü annâ, vağfir lenâ, verhamnâ. Ente mevlânâ fensurnâ alel kavmil kâfirîn.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>Peygamber, Rabbinden kendisine indirilene iman etti, müminler de. Her biri Allah'a, meleklerine, kitaplarına ve peygamberlerine iman ettiler; "O'nun peygamberleri arasında ayrım yapmayız, işittik ve itaat ettik; ey Rabbimiz, bağışlamanı dileriz, dönüş sanadır" dediler.</p>
+                <p>Allah her kişiye ancak gücünün yettiği kadarını yükler. Kazandığı iyilik lehine, işlediği kötülük aleyhinedir. Ey Rabbimiz! Unutur veya yanılırsak bizi sorumlu tutma. Bizden öncekilere yüklediğin gibi bize ağır yük yükleme. Güç yetiremeyeceğimiz şeyleri bize taşıtma. Bizi affet, bağışla ve bize merhamet et. Sen bizim Mevlâmızsın; inkârcı topluluğa karşı bize yardım et.</p>
+            </div>
+        </section>
+
+        <section id="ihlas" class="dua-card" data-category="sureler">
+            <h2>4. İhlas Suresi</h2>
+            <h3>Arapça</h3>
+            <div class="arabic-text">
+                <span class="besmele">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ</span>
+                قُلْ هُوَ اللّٰهُ اَحَدٌۚ ﴿١﴾ اَللّٰهُ الصَّمَدُۚ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْۙ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُواً اَحَدٌ ﴿٤﴾
+            </div>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Kul hüvallâhü ehad. Allâhüs-samed. Lem yelid ve lem yûled. Ve lem yekün lehû küfüven ehad.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>De ki: O Allah birdir. Allah sameddir (her şey O'na muhtaçtır, O hiçbir şeye muhtaç değildir). O doğurmamış ve doğurulmamıştır. Hiçbir şey O'nun dengi değildir.</p>
+            </div>
+        </section>
+
+        <section id="felak" class="dua-card" data-category="sureler">
+            <h2>5. Felak Suresi</h2>
+            <h3>Arapça</h3>
+            <div class="arabic-text">
+                <span class="besmele">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ</span>
+                قُلْ اَعُوذُ بِرَبِّ الْفَلَقِۙ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَۙ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَۙ ﴿٣﴾ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِۙ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ ﴿٥﴾
+            </div>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Kul eûzü bi rabbil felak. Min şerri mâ halak. Ve min şerri ğâsikın izâ vekab. Ve min şerrin-neffâsâti fil ukad. Ve min şerri hâsidin izâ hased.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>De ki: Yarattığı şeylerin şerrinden, karanlığı çöktüğü zaman gecenin şerrinden, düğümlere üfleyenlerin şerrinden ve haset ettiği zaman hasetçinin şerrinden sabahın Rabbine sığınırım.</p>
+            </div>
+        </section>
+
+        <section id="nas" class="dua-card" data-category="sureler">
+            <h2>6. Nas Suresi</h2>
+            <h3>Arapça</h3>
+            <div class="arabic-text">
+                <span class="besmele">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ</span>
+                قُلْ اَعُوذُ بِرَبِّ النَّاسِۙ ﴿١﴾ مَلِكِ النَّاسِۙ ﴿٢﴾ اِلٰهِ النَّاسِۙ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِۙ ﴿٤﴾ اَلَّذ۪ي يُوَسْوِسُ ف۪ي صُدُورِ النَّاسِۙ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾
+            </div>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Kul eûzü bi rabbin-nâs. Melikin-nâs. İlâhin-nâs. Min şerril vesvâsil hannâs. Ellezî yüvesvisü fî sudûrin-nâs. Minel cinneti ven-nâs.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>De ki: Cinlerden ve insanlardan olup insanların kalplerine vesvese veren sinsi vesvesecinin şerrinden, insanların Rabbine, insanların Melikine, insanların İlahına sığınırım.</p>
+            </div>
+        </section>
+
+        <!-- ==================== 3. GRUP: NAMAZ DUALARI ==================== -->
+        <div class="group-heading" data-group="namaz">Namaz Duaları</div>
+
+        <section id="subhaneke" class="dua-card" data-category="namaz">
+            <h2>1. Sübhaneke Duası</h2>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Sübhânekellâhümme ve bi hamdik, ve tebârakesmük, ve teâlâ ceddük, (ve celle senâük*) ve lâ ilâhe ğayruk.</p>
+                <p class="small text-muted">* "Ve celle senâük" kısmı yalnızca cenaze namazında okunur.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>Allah'ım! Sen bütün eksikliklerden uzaksın, seni daima hamd ile anarım. Adın mübarektir, şanın yücedir ve senden başka ilah yoktur.</p>
+            </div>
+        </section>
+
+        <section id="tahiyyat" class="dua-card" data-category="namaz">
+            <h2>2. Ettehiyyatü (Tahiyyat) Duası</h2>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Ettehiyyâtü lillâhi vessalevâtü vettayyibât. Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berakâtüh. Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve Resûlüh.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>Her türlü tazim, ibadet ve iyilik Allah'a mahsustur. Ey Peygamber! Allah'ın selamı, rahmeti ve bereketi senin üzerine olsun. Selam bizim ve Allah'ın bütün salih kullarının üzerine olsun. Şahitlik ederim ki Allah'tan başka ilah yoktur ve yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir.</p>
+            </div>
+        </section>
+
+        <section id="salavat" class="dua-card" data-category="namaz">
+            <h2>3. Salli ve Barik (Salavat) Duaları</h2>
+            <h3>Allahümme Salli</h3>
+            <div class="transliteration-text">
+                <p>Allâhümme salli alâ Muhammedin ve alâ âli Muhammed. Kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.</p>
+            </div>
+            <h3>Allahümme Barik</h3>
+            <div class="transliteration-text">
+                <p>Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed. Kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.</p>
+            </div>
+        </section>
+
+        <section id="rabbena" class="dua-card" data-category="namaz">
+            <h2>4. Rabbena Duaları</h2>
+            <h3>Rabbena Atina</h3>
+            <div class="transliteration-text">
+                <p>Rabbenâ âtinâ fid-dünyâ haseneten ve fil âhirati haseneten ve kınâ azâben-nâr.</p>
+            </div>
+            <h3>Rabbenağfirli</h3>
+            <div class="transliteration-text">
+                <p>Rabbenâğfirlî ve li vâlideyye ve lil mü'minîne yevme yekûmül hisâb.</p>
+            </div>
+        </section>
+
+        <section id="kunut" class="dua-card" data-category="namaz">
+            <h2>5. Kunut Duaları (Vitir Namazı)</h2>
+            <h3>Kunut 1</h3>
+            <div class="transliteration-text">
+                <p>Allâhümme innâ nesteînüke ve nestağfirüke ve nestehdîk. Ve nü'minü bike ve netûbü ileyk. Ve netevekkelü aleyke ve nüsnî aleykel hayra küllehû neşkürüke ve lâ nekfürük. Ve nahleu ve netrükü men yefcürük.</p>
+            </div>
+            <h3>Kunut 2</h3>
+            <div class="transliteration-text">
+                <p>Allâhümme iyyâke na'büdü ve leke nüsallî ve nescüdü ve ileyke nes'â ve nahfidü nercû rahmeteke ve nahşâ azâbeke inne azâbeke bil küffâri mülhık.</p>
+            </div>
+        </section>
+
+        <!-- ==================== 4. GRUP: GÜNLÜK & ÖZEL DUALAR ==================== -->
+        <div class="group-heading" data-group="gunluk">Günlük & Özel Dualar</div>
+
+        <section id="seyyidul-istigfar" class="dua-card" data-category="gunluk">
+            <h2>1. Seyyidül İstiğfar (İstiğfarın Efendisi)</h2>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Allâhümme ente Rabbî lâ ilâhe illâ ente halaktenî ve ene abdüke ve ene alâ ahdike ve va'dike mesteta'tü. Eûzü bike min şerri mâ sana'tü. Ebûü leke bi ni'metike aleyye ve ebûü bi zenbî fağfirlî feinnehû lâ yağfiruz-zünûbe illâ ente.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>Allah'ım! Sen benim Rabbimsin, senden başka ilah yoktur. Beni sen yarattın, ben senin kulunum. Gücüm yettiğince sana verdiğim söz ve ahid üzereyim. Yaptıklarımın şerrinden sana sığınırım. Üzerimdeki nimetlerini itiraf ediyor, günahlarımı da kabul ediyorum. Beni bağışla; zira günahları ancak sen bağışlarsın.</p>
+            </div>
+        </section>
+
+        <section id="sifa-duasi" class="dua-card" data-category="gunluk">
+            <h2>2. Şifa Duası</h2>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Ezhibil be'se rabben-nâsi eşfi ve enteş-şâfî lâ şifâe illâ şifâüke şifâen lâ yüğâdiru sekamâ.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>Ey insanların Rabbi! Bu rahatsızlığı gider ve şifa ver. Şifa veren yalnızca sensin. Senin vereceğin şifadan başka şifa yoktur; geride hiçbir hastalık bırakmayan bir şifa nasip eyle.</p>
+            </div>
+        </section>
+
+        <section id="sikinti-huzur" class="dua-card" data-category="gunluk">
+            <h2>3. Sıkıntı ve Huzur Duası (Hz. Yunus'un Duası)</h2>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Lâ ilâhe illâ ente sübhâneke innî küntü minez-zâlimîn.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>Senden başka hiçbir ilah yoktur. Seni tüm eksikliklerden tenzih ederim. Gerçekten ben kendine yazık edenlerden oldum.</p>
+            </div>
+        </section>
+
+        <section id="rizik-bereket" class="dua-card" data-category="gunluk">
+            <h2>4. Rızık ve Bereket Duası</h2>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Allâhümme ekfinî bi halâlike an harâmike ve ağninî bi fadlike ammen sivâk.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>Allah'ım! Bana helal rızık vererek beni harama düşmekten koru ve lütfunla beni senden başkasına muhtaç etme.</p>
+            </div>
+        </section>
+
+        <section id="rabbi-yessir" class="dua-card" data-category="gunluk">
+            <h2>5. Kolaylık ve İlim Duası (Rabbi Yessir)</h2>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Rabbi yessir ve lâ tuassir, Rabbi temmim bil hayr.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>Rabbim! İşimi kolaylaştır, zorlaştırma; hayırla sonuçlandır.</p>
+            </div>
+        </section>
+
+        <section id="nazar-duasi" class="dua-card" data-category="gunluk">
+            <h2>6. Nazar Duası (Kalem, 51-52)</h2>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Ve in yekâdüllezîne keferû le yüzlikûneke bi ebsârihim lemmâ semiuz-zikra ve yekûlûne innehû le mecnûn. Ve mâ hüve illâ zikrun lil âlemîn.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>İnkâr edenler Kur'an'ı işittiklerinde neredeyse seni gözleriyle devirecek gibi bakarlar ve "O mutlaka delidir" derler. Oysa Kur'an, âlemler için ancak bir öğüttür.</p>
+            </div>
+        </section>
+
+        <section id="yemek-duasi" class="dua-card" data-category="gunluk">
+            <h2>7. Yemek Duası</h2>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Elhamdülillâhillezî et'amenâ ve sekânâ ve cealenâ minel müslimîn.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>Bizi yediren, içiren ve Müslümanlardan kılan Allah'a hamdolsun.</p>
+            </div>
+        </section>
+
+        <section id="yolculuk-duasi" class="dua-card" data-category="gunluk">
+            <h2>8. Yolculuk Duası (Zuhruf, 13-14)</h2>
+            <h3>Türkçe Okunuşu</h3>
+            <div class="transliteration-text">
+                <p>Sübhânellezî sehhara lenâ hâzâ ve mâ künnâ lehû mukrinîn. Ve innâ ilâ rabbinâ le münkalibûn.</p>
+            </div>
+            <h3>Anlamı (Meal)</h3>
+            <div class="translation-text">
+                <p>Bunu bizim hizmetimize veren Allah'ı tenzih ederiz; yoksa bizim buna gücümüz yetmezdi. Şüphesiz biz Rabbimize döneceğiz.</p>
+            </div>
+        </section>
     </main>
 
     <button id="scrollTopBtn" class="btn btn-success align-items-center justify-content-center" aria-label="Başa dön">
